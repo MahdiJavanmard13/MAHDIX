@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>MAHDIX — دستیار هوش مصنوعی</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#111a2b;--panel2:#172238;--line:#26344b;--text:#eef3ff;--muted:#9aa9c1;--accent:#8b7cff;--accent2:#39c6b0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#29305b 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,textarea{font:inherit}.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}.side{background:#0d1423;border-left:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:1px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#42cbb6);display:grid;place-items:center;color:white;font-size:19px;box-shadow:0 7px 25px #786bff44}.new{border:1px solid #554b9c;background:#211e42;color:#fff;padding:13px;border-radius:13px;cursor:pointer;text-align:center}.side-note{margin-top:auto;color:var(--muted);font-size:12px;line-height:1.9}.main{display:flex;flex-direction:column;min-width:0;min-height:100vh}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;color:var(--muted);font-size:13px}.status{display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;background:var(--accent2);border-radius:50%}.content{width:min(850px,100%);margin:0 auto;padding:32px 24px 20px;display:flex;flex-direction:column;flex:1}.welcome{margin:auto 0;text-align:center;padding:35px 0 42px}.orb{margin:0 auto 20px;width:66px;height:66px;border-radius:22px;background:linear-gradient(135deg,#8275ff,#35c8b3);display:grid;place-items:center;font-size:30px;box-shadow:0 12px 40px #786bff35}.welcome h1{font-size:clamp(25px,5vw,36px);margin:0 0 12px}.welcome p{color:var(--muted);line-height:1.9;margin:0 auto;max-width:520px;font-size:14px}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:26px auto 0;max-width:600px}.suggestion{background:#121c2e;border:1px solid var(--line);border-radius:13px;padding:13px;text-align:right;color:#cbd6e9;cursor:pointer;font-size:13px}.suggestion:hover{border-color:#7569d7;background:#1a2340}.messages{display:flex;flex-direction:column;gap:18px;padding:10px 0 22px}.msg{max-width:86%;padding:14px 17px;border-radius:17px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.user{align-self:flex-start;background:#27264b;border:1px solid #46417d;border-bottom-left-radius:5px}.assistant{align-self:flex-end;background:var(--panel);border:1px solid var(--line);border-bottom-right-radius:5px}.who{font-size:11px;color:var(--muted);margin-bottom:5px}.composer-wrap{position:sticky;bottom:0;padding:16px 24px 20px;background:linear-gradient(transparent,var(--bg) 20%)}.composer{max-width:800px;margin:auto;background:#141e30;border:1px solid #34425b;border-radius:18px;padding:10px;display:flex;align-items:end;gap:10px;box-shadow:0 12px 35px #0003}.composer:focus-within{border-color:#8275ff}.composer textarea{resize:none;flex:1;min-height:44px;max-height:150px;background:transparent;border:0;outline:0;color:var(--text);padding:10px;line-height:1.7}.composer textarea::placeholder{color:#8492aa}.send{border:0;border-radius:12px;background:linear-gradient(135deg,var(--accent),#6558d8);color:#fff;width:44px;height:44px;cursor:pointer;font-size:19px}.send:disabled{opacity:.5;cursor:default}.hint{text-align:center;color:#718099;font-size:11px;margin-top:10px}.error{color:#ffb6b6;background:#3a2029;border:1px solid #713b4a;padding:12px;border-radius:12px;font-size:13px}
+@media(max-width:700px){.app{grid-template-columns:1fr}.side{display:none}.top{height:58px;padding:0 17px}.content{padding:20px 15px}.welcome{padding:28px 0}.suggestions{grid-template-columns:1fr}.msg{max-width:94%}.composer-wrap{padding:12px 12px 16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+<div class="brand"><div class="logo">M</div><span>MAHDIX</span></div>
+<button class="new" id="newChat">＋ گفت‌وگوی جدید</button>
+<div class="side-note">دستیار هوش مصنوعی MAHDIX<br>نسخه آغازین 1.0<br><br>گفتگوها در این نسخه هنوز به‌صورت محلی ذخیره نمی‌شوند.</div>
+</aside>
+<main class="main">
+<header class="top"><div class="status"><span class="dot"></span> دستیار گفتگو</div><span>نسخه 1.0 · پیش‌نمایش</span></header>
+<section class="content">
+<div class="welcome" id="welcome">
+<div class="orb">✦</div>
+<h1>سلام! من MAHDIX هستم.</h1>
+<p>برای پرسیدن سؤال، یادگیری، ایده‌پردازی یا نوشتن آماده‌ام. از کجا شروع کنیم؟</p>
+<div class="suggestions">
+<button class="suggestion">یک مفهوم علمی را ساده توضیح بده</button>
+<button class="suggestion">برای امروز برنامه‌ریزی درسی بساز</button>
+<button class="suggestion">در حل یک مسئله ریاضی کمکم کن</button>
+<button class="suggestion">برای یک پروژه ایده‌پردازی کنیم</button>
+</div>
+</div>
+<div class="messages" id="messages" aria-live="polite"></div>
+<div id="notice" aria-live="polite"></div>
+</section>
+<div class="composer-wrap">
+<form class="composer" id="chatForm">
+<textarea id="prompt" rows="1" placeholder="پیامت را برای MAHDIX بنویس..." aria-label="متن پیام"></textarea>
+<button class="send" id="send" type="submit" aria-label="ارسال">➤</button>
+</form>
+<div class="hint">MAHDIX ممکن است اشتباه کند؛ پاسخ‌های مهم را بررسی کن.</div>
+</div>
+</main>
+</div>
+<script>
+const form=document.getElementById('chatForm'),promptBox=document.getElementById('prompt'),messages=document.getElementById('messages'),welcome=document.getElementById('welcome'),send=document.getElementById('send'),notice=document.getElementById('notice');
+function addMessage(role,text){const el=document.createElement('div');el.className='msg '+role;const who=document.createElement('div');who.className='who';who.textContent=role==='user'?'شما':'MAHDIX';const body=document.createElement('div');body.textContent=text;el.append(who,body);messages.append(el);return body}
+function reset(){messages.replaceChildren();notice.replaceChildren();welcome.hidden=false;promptBox.focus()}
+document.getElementById('newChat').addEventListener('click',reset);
+document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>{promptBox.value=b.textContent;promptBox.focus()}));
+promptBox.addEventListener('input',()=>{promptBox.style.height='auto';promptBox.style.height=Math.min(promptBox.scrollHeight,150)+'px'});
+form.addEventListener('submit',async e=>{e.preventDefault();const text=promptBox.value.trim();if(!text||send.disabled)return;welcome.hidden=true;notice.replaceChildren();addMessage('user',text);promptBox.value='';promptBox.style.height='auto';send.disabled=true;
+const waiting=addMessage('assistant','در حال آماده‌سازی پاسخ…');
+try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})});if(!response.ok)throw new Error(response.status===404?'اتصال امن هوش مصنوعی هنوز روی سرور راه‌اندازی نشده است.':'پاسخ سرور دریافت نشد.');const data=await response.json();if(!data||typeof data.reply!=='string')throw new Error('ساختار پاسخ سرور معتبر نیست.');waiting.textContent=data.reply;
+}catch(err){waiting.textContent='';const box=document.createElement('div');box.className='error';box.textContent=err.message||'خطایی رخ داد.';waiting.append(box)}
+finally{send.disabled=false;promptBox.focus()}
+});
+</script>
+</body>
+</html>
